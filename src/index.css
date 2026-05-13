@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-sand-50 text-charcoal-800 font-sans;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-gold-400/40 text-charcoal-900;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gold-400 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-gold-500 text-charcoal-900 hover:bg-gold-400 shadow-glow-gold hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply btn bg-ocean-800 text-sand-50 hover:bg-ocean-700 shadow-glow-ocean hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply btn bg-white/70 backdrop-blur-md text-charcoal-800 border border-charcoal-200/60 hover:bg-white hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply btn border border-charcoal-200 text-charcoal-800 hover:bg-charcoal-50;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-white/85 backdrop-blur-md px-3.5 py-1.5 text-xs font-medium text-charcoal-800 border border-white/60 shadow-soft;
+  }
+
+  .pill-dark {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-charcoal-900/55 backdrop-blur-md px-3.5 py-1.5 text-xs font-medium text-sand-50 border border-white/15;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white border border-charcoal-100 shadow-soft;
+  }
+
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-ocean-700;
+  }
+
+  .heading-xl {
+    @apply font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-charcoal-900;
+  }
+
+  .heading-lg {
+    @apply font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.1] tracking-tight text-charcoal-900;
+  }
+
+  .heading-md {
+    @apply font-display text-2xl sm:text-3xl leading-tight tracking-tight text-charcoal-900;
+  }
+
+  .lede {
+    @apply text-base sm:text-lg text-charcoal-600 leading-relaxed;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-ocean-700 via-ocean-500 to-gold-500;
+  }
+
+  .surface-tile {
+    @apply relative overflow-hidden rounded-2xl border border-white/40 shadow-soft;
+  }
+
+  /* Decorative sea-view placeholder visuals */
+  .scene-sea {
+    background:
+      radial-gradient(120% 60% at 50% 110%, rgba(231,180,85,0.55) 0%, rgba(231,180,85,0) 60%),
+      linear-gradient(180deg, #0e2839 0%, #194866 38%, #2d7299 62%, #82b2cd 80%, #f5efe0 100%);
+  }
+
+  .scene-sunset {
+    background:
+      radial-gradient(60% 40% at 50% 65%, rgba(255,237,213,0.7) 0%, rgba(255,237,213,0) 60%),
+      linear-gradient(180deg, #194866 0%, #c2410c 55%, #e7b455 80%, #fff7ed 100%);
+  }
+
+  .scene-rooftop {
+    background:
+      linear-gradient(180deg, #0e2839 0%, #1f5a7d 50%, #2d7299 100%);
+  }
+
+  .scene-sand {
+    background:
+      radial-gradient(80% 50% at 30% 20%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 60%),
+      linear-gradient(135deg, #f5efe0 0%, #ecdfc1 100%);
+  }
+
+  .scene-night {
+    background:
+      radial-gradient(50% 40% at 70% 20%, rgba(231,180,85,0.5) 0%, rgba(231,180,85,0) 60%),
+      linear-gradient(180deg, #081826 0%, #0e2839 50%, #143952 100%);
+  }
+}
+
+@layer utilities {
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 3px 3px;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
